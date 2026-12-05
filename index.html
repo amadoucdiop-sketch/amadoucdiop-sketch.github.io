@@ -1,101 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A community for sharing projects, developer news, discussions, and events.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>KeyeTheWizard</title>
+  <title>Keye Community</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: #333;
-    }
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      width: 100%;
-      min-height: 64px;
-      padding: 1rem 2rem;
-      background-color: #95afe4;
-      visibility: visible;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .brand img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: #fff;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: #95afe4;
-      text-decoration: underline;
-    }
-
-    main {
-      padding: 2rem;
-    }
-
-    @media (max-width: 520px) {
-      .navbar {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 1rem;
-      }
-
-      .nav-links {
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
-    }
+    :root{color-scheme:dark;--bg:#0b1120;--panel:#131d30;--panel2:#19253a;--line:#29364d;--text:#edf3ff;--muted:#a3b1c8;--blue:#8eb3ff;--violet:#c3a7ff;--green:#8ce0bb;--radius:18px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#263c68 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--blue)}button,input,textarea,select{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem max(1.25rem,calc((100vw - 1180px)/2));background:#0b1120ed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:.7rem;color:var(--text);font-weight:800;text-decoration:none}.brand img{width:38px;height:38px}.top-actions{display:flex;align-items:center;gap:.75rem}.shell{max-width:1180px;margin:0 auto;padding:2rem 1.25rem 5rem}.hero{padding:2rem 0 1.6rem;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}.eyebrow{color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.055em;line-height:1.04;margin:.5rem 0}.hero p,.muted{color:var(--muted)}.hero p{max-width:660px;margin:.7rem 0 0}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:1.2rem;align-items:start}.sidebar,.panel,.card{background:linear-gradient(145deg,#172238,#111a2b);border:1px solid var(--line);border-radius:var(--radius)}.sidebar{position:sticky;top:78px;padding:.7rem}.nav-btn{width:100%;display:flex;align-items:center;gap:.7rem;padding:.75rem .85rem;color:var(--muted);background:none;border:0;border-radius:12px;text-align:left;font-weight:650}.nav-btn:hover,.nav-btn.active{color:var(--text);background:var(--panel2)}.nav-btn .icon{width:1.4rem;text-align:center}.side-note{margin:.8rem .35rem .25rem;padding:.85rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}.content{min-width:0}.section{display:none}.section.active{display:block}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin:0 0 1rem}.section-head h2{margin:0;font-size:1.45rem}.section-head p{margin:.25rem 0;color:var(--muted);font-size:.92rem}.panel{padding:1.1rem;margin-bottom:1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:.9rem}.card{padding:1rem;overflow-wrap:anywhere}.card h3{margin:.35rem 0 .4rem;font-size:1.06rem}.card p{margin:.35rem 0;color:#c0cce0}.card-meta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;color:var(--muted);font-size:.8rem}.id{font:700 .72rem ui-monospace,SFMono-Regular,Consolas,monospace;color:#c5b3ff;background:#2d2650;border:1px solid #494071;border-radius:999px;padding:.18rem .48rem}.badge{display:inline-flex;align-items:center;gap:.25rem;color:#c2f5df;background:#173c35;border:1px solid #286454;border-radius:999px;padding:.12rem .5rem;font-size:.73rem;font-weight:800}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:1px solid #45608c;border-radius:11px;background:#243858;color:#f2f6ff;padding:.62rem .9rem;font-weight:750;text-decoration:none}.btn:hover{filter:brightness(1.16)}.btn.primary{background:#a9c5ff;color:#101827;border-color:#a9c5ff}.btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}.btn.danger{background:#4b2631;border-color:#763b4b}.btn.small{padding:.37rem .58rem;font-size:.82rem}.btn:disabled{opacity:.5;cursor:not-allowed}.toolbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.field{display:flex;flex-direction:column;gap:.35rem}.field.full{grid-column:1/-1}.field label{font-size:.86rem;font-weight:700;color:#dce7f8}.field input,.field textarea,.field select{width:100%;color:var(--text);background:#0d1524;border:1px solid #34445e;border-radius:10px;padding:.68rem .75rem;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #8eb3ff24}.field textarea{min-height:100px;resize:vertical}.notice{padding:.75rem .9rem;border:1px solid #645638;background:#332d1d;color:#f7e5b3;border-radius:12px;font-size:.87rem}.empty{padding:2rem;text-align:center;color:var(--muted);border:1px dashed #3c4b63;border-radius:14px}.profile{display:flex;gap:1rem;align-items:center}.avatar{width:68px;height:68px;flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#4464a1,#8f6ec5);font-size:1.4rem;font-weight:800;color:white}.avatar img{width:100%;height:100%;object-fit:cover}.avatar.mini{width:34px;height:34px;font-size:.8rem}.account-chip{display:flex;align-items:center;gap:.5rem;color:var(--text);font-weight:700}.inline{display:inline}.rule-list{padding-left:1.2rem;color:#c2cde0}.rule-list li{margin:.55rem 0}.hidden{display:none!important}.footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.83rem}.toast{position:fixed;right:1rem;bottom:1rem;z-index:10;max-width:min(360px,calc(100vw - 2rem));padding:.85rem 1rem;background:#1d3046;border:1px solid #4d7193;border-radius:12px;box-shadow:0 12px 40px #0008}.file-label{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer}.count{min-width:1.35rem;text-align:center;border-radius:99px;background:#a9c5ff;color:#101827;font-size:.72rem;font-weight:900;padding:0 .25rem}
+    @media(max-width:760px){.topbar{padding:.7rem 1rem}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:.25rem;padding:.4rem}.nav-btn{white-space:nowrap;width:auto;padding:.62rem}.side-note{display:none}.hero{align-items:flex-start;flex-direction:column;padding-top:1.4rem}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.shell{padding:1.3rem .9rem 3rem}.top-actions .account-name{display:none}}
   </style>
 </head>
 <body>
-  <nav class="navbar" aria-label="Main navigation">
-    <a class="brand" href="#home" aria-label="Home">
-      <img src="favicon.svg" alt="">
-    </a>
-    <ul class="nav-links">
-      <li><a href="/">Home</a></li>
-      <li><a href="about">About</a></li>
-      <li><a href="projects">Projects</a></li>
-      <li><a href='contact'>Contact</a></li>
-    </ul>
-  </nav>
-
-  <main id="home">
-    <h1>Hi!</h1>
-    <p>Welcome to my website, i have fun things on my web</p>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Keye Community home"><img src="favicon.svg" alt=""><span>Keye Community</span></a>
+    <div class="top-actions" id="topActions"></div>
+  </header>
+  <main class="shell">
+    <section class="hero"><div><div class="eyebrow">A place to build together</div><h1>Make things. Share them.</h1><p>Meet developers, discover community projects, share updates, and join the next event. Create a local demo account to try the community features.</p></div><button class="btn primary" data-open="projects">Explore projects <span aria-hidden="true">↗</span></button></section>
+    <div class="notice" role="note"><strong>Prototype notice:</strong> This GitHub Pages demo stores accounts and content only in this browser. It is not a real multi-user service; do not use a real password or upload sensitive information.</div>
+    <div class="layout" style="margin-top:1rem">
+      <nav class="sidebar" aria-label="Community sections">
+        <button class="nav-btn active" data-section="home"><span class="icon">⌂</span>Overview</button>
+        <button class="nav-btn" data-section="projects"><span class="icon">▧</span>Projects</button>
+        <button class="nav-btn" data-section="news"><span class="icon">✦</span>Developer news</button>
+        <button class="nav-btn" data-section="discussions"><span class="icon">◌</span>Discussions</button>
+        <button class="nav-btn" data-section="events"><span class="icon">◷</span>Events</button>
+        <button class="nav-btn" data-section="inbox"><span class="icon">✉</span>Inbox <span id="inboxCount"></span></button>
+        <button class="nav-btn" data-section="profile"><span class="icon">☺</span>My profile</button>
+        <button class="nav-btn" data-section="guidelines"><span class="icon">▤</span>Guidelines</button>
+        <div class="side-note">Share what you're making, be kind, and help others learn.</div>
+      </nav>
+      <div class="content">
+        <section class="section active" id="section-home">
+          <div class="section-head"><div><h2>Community overview</h2><p>Fresh projects, developer updates, and upcoming events.</p></div><button class="btn primary auth-required" data-action="new-project">＋ Share a project</button></div>
+          <div class="grid" id="overviewStats"></div>
+          <div class="section-head" style="margin-top:1.3rem"><div><h2>Recently shared projects</h2></div><button class="btn ghost small" data-open="projects">See all</button></div>
+          <div class="grid" id="homeProjects"></div>
+          <div class="section-head" style="margin-top:1.3rem"><div><h2>From the community</h2><p>Latest news and conversations.</p></div></div>
+          <div class="grid" id="homeUpdates"></div>
+        </section>
+        <section class="section" id="section-projects">
+          <div class="section-head"><div><h2>Community projects</h2><p>Explore what people are building and share your own work.</p></div><button class="btn primary auth-required" data-action="new-project">＋ Upload a project</button></div>
+          <div id="projectList" class="grid"></div>
+        </section>
+        <section class="section" id="section-news">
+          <div class="section-head"><div><h2>Developer news</h2><p>News and updates shared by community developers.</p></div><button class="btn primary developer-required" data-action="new-news">＋ Write news</button></div>
+          <div id="newsList" class="grid"></div>
+        </section>
+        <section class="section" id="section-discussions">
+          <div class="section-head"><div><h2>Discussions</h2><p>Ask a question, share an idea, or help someone out.</p></div><button class="btn primary auth-required" data-action="new-discussion">＋ Start discussion</button></div>
+          <div id="discussionList" class="grid"></div>
+        </section>
+        <section class="section" id="section-events">
+          <div class="section-head"><div><h2>Events</h2><p>Host a meetup, workshop, or community livestream.</p></div><button class="btn primary auth-required" data-action="new-event">＋ Host an event</button></div>
+          <div id="eventList" class="grid"></div>
+        </section>
+        <section class="section" id="section-inbox">
+          <div class="section-head"><div><h2>Inbox & team alerts</h2><p>Updates from people you follow and community team announcements.</p></div></div>
+          <div id="inboxList"></div>
+        </section>
+        <section class="section" id="section-profile">
+          <div class="section-head"><div><h2>User profile</h2><p>Set up your public-facing profile for this browser demo.</p></div></div>
+          <div id="profileArea"></div>
+        </section>
+        <section class="section" id="section-guidelines">
+          <div class="section-head"><div><h2>Community guidelines</h2><p>Help keep this a welcoming place for everyone.</p></div></div>
+          <div class="panel"><ol class="rule-list"><li><strong>Be kind and constructive.</strong> Critique ideas, not people; welcome newcomers and different perspectives.</li><li><strong>Share responsibly.</strong> Only post work you have permission to share. Credit collaborators and respect licenses.</li><li><strong>Keep it useful.</strong> Use clear titles, stay on topic, and avoid spam, harassment, or misleading links.</li><li><strong>Protect privacy and safety.</strong> Never post passwords, private information, or content that puts someone at risk.</li><li><strong>Respect the community.</strong> Follow applicable laws and report harmful content to the team.</li></ol><p class="muted">This prototype has no moderation backend. In a live community, provide reporting, moderation, and a contact route for the team.</p></div>
+        </section>
+      </div>
+    </div>
+    <footer class="footer">Community prototype · Content IDs are generated locally · <a href="contact">Contact</a> · <a href="https://github.com/amadoucdiop-sketch/amadoucdiop-sketch.github.io">Source on GitHub</a></footer>
   </main>
+  <dialog id="authDialog"><form id="authForm" method="dialog"><div class="section-head"><div><h2 id="authTitle">Join the community</h2><p id="authDescription">Create a demo account or sign in on this browser.</p></div><button class="btn ghost small" type="button" data-close="authDialog" aria-label="Close">✕</button></div><div class="notice" style="margin-bottom:1rem">Demo only: credentials are stored in this browser, not on a server.</div><div class="form-grid"><div class="field full"><label for="authUsername">Username</label><input id="authUsername" required minlength="2" maxlength="24" autocomplete="username" pattern="[A-Za-z0-9_-]+" placeholder="Your username"></div><div class="field full"><label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div></div><div class="toolbar" style="margin-top:1rem"><button class="btn primary" id="authSubmit" type="submit">Create account</button><button class="btn ghost" id="authSwitch" type="button">I already have an account</button></div></form></dialog>
+  <dialog id="contentDialog"><form id="contentForm" method="dialog"><div class="section-head"><div><h2 id="contentTitle">Create</h2><p id="contentDescription"></p></div><button class="btn ghost small" type="button" data-close="contentDialog" aria-label="Close">✕</button></div><div id="contentFields" class="form-grid"></div><div class="toolbar" style="margin-top:1rem"><button class="btn primary" id="contentSubmit" type="submit">Publish</button><button class="btn ghost" type="button" data-close="contentDialog">Cancel</button></div></form></dialog>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script>
+  (()=>{
+    'use strict';
+    const KEY='keye-community-v1';
+    const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+    const starter={users:[],current:null,projects:[{id:'PRJ-WELCOME',userId:'USR-KEYE',author:'KeyeTheWizard',title:'Welcome to the community',description:'This is a demo project card. Sign up to share what you are building with the community.',url:'https://github.com/amadoucdiop-sketch/amadoucdiop-sketch.github.io',createdAt:new Date().toISOString()}],news:[{id:'NWS-WELCOME',userId:'USR-KEYE',author:'KeyeTheWizard',title:'The community is open',body:'Welcome! Explore the projects, start a discussion, or host an event. Developer news publishing is available to community members who enable developer status.',createdAt:new Date().toISOString()}],discussions:[{id:'DSC-WELCOME',userId:'USR-KEYE',author:'KeyeTheWizard',title:'What are you building?',body:'Introduce yourself and tell everyone about something you are excited to make.',createdAt:new Date().toISOString()}],events:[],follows:[],messages:[],alerts:[{id:'ALT-WELCOME',title:'Welcome to Keye Community',body:'Check out the community guidelines and share something you are working on.',createdAt:new Date().toISOString()}]};
+    let state; try{state=JSON.parse(localStorage.getItem(KEY))||structuredClone(starter)}catch{state=JSON.parse(JSON.stringify(starter))}
+    for(const k of Object.keys(starter))if(!(k in state))state[k]=JSON.parse(JSON.stringify(starter[k]));
+    let authMode='signup',contentType='';
+    const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+    const current=()=>state.users.find(u=>u.id===state.current)||null;
+    const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const initials=name=>(name||'?').slice(0,2).toUpperCase();
+    const avatar=(u,mini=false)=>`<span class="avatar ${mini?'mini':''}">${u?.avatar?`<img src="${escape(u.avatar)}" alt="">`:escape(initials(u?.username))}</span>`;
+    const authorLabel=(userId,name)=>{const u=state.users.find(x=>x.id===userId);return `${u?.developer?'<span class="badge">Developer</span> ':''}${escape(name||u?.username||'Community member')}`};
+    const makeId=(prefix)=>`${prefix}-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;
+    const dateText=d=>{const dt=new Date(d);return isNaN(dt)?'':dt.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})};
+    function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),3200)}
+    function showSection(name){$$('.section').forEach(x=>x.classList.toggle('active',x.id===`section-${name}`));$$('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.section===name));window.scrollTo({top:0,behavior:'smooth'})}
+    function render(){const me=current();const actions=$('#topActions');actions.innerHTML=me?`${avatar(me,true)}<span class="account-name">${escape(me.username)}${me.developer?' · Developer':''}</span><button class="btn ghost small" data-action="signout">Sign out</button>`:`<button class="btn ghost" data-action="signin">Sign in</button><button class="btn primary" data-action="signup">Join</button>`;
+      $$('.auth-required').forEach(b=>b.disabled=!me);$$('.developer-required').forEach(b=>b.disabled=!me?.developer);
+      $('#inboxCount').innerHTML=me&&state.messages.filter(m=>m.to===me.id&&!m.read).length?`<span class="count">${state.messages.filter(m=>m.to===me.id&&!m.read).length}</span>`:'';
+      $('#overviewStats').innerHTML=[['Projects',state.projects.length,'▧'],['Developers',state.users.filter(u=>u.developer).length,'✦'],['Discussions',state.discussions.length,'◌'],['Upcoming events',state.events.filter(e=>new Date(e.date)>=new Date()).length,'◷']].map(([n,v,i])=>`<div class="card"><div class="card-meta">${i} ${n}</div><h3 style="font-size:1.8rem;margin:.25rem 0">${v}</h3></div>`).join('');
+      $('#homeProjects').innerHTML=state.projects.slice().reverse().slice(0,3).map(projectCard).join('')||empty('No projects yet.');
+      $('#homeUpdates').innerHTML=[...state.news.slice(-2).reverse().map(x=>postCard(x,'news')), ...state.discussions.slice(-2).reverse().map(x=>postCard(x,'discussion'))].join('')||empty('No updates yet.');
+      $('#projectList').innerHTML=state.projects.slice().reverse().map(projectCard).join('')||empty('No projects have been shared yet. Be the first!');
+      $('#newsList').innerHTML=state.news.slice().reverse().map(x=>postCard(x,'news')).join('')||empty('No developer news yet.');
+      $('#discussionList').innerHTML=state.discussions.slice().reverse().map(x=>postCard(x,'discussion')).join('')||empty('Start a conversation with the community.');
+      $('#eventList').innerHTML=state.events.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).map(eventCard).join('')||empty('No events scheduled. Host the first community event!');
+      $('#inboxList').innerHTML=renderInbox();$('#profileArea').innerHTML=renderProfile();
+    }
+    function empty(text){return `<div class="empty" style="grid-column:1/-1">${escape(text)}</div>`}
+    function cardActions(item,type){const me=current();let controls='';if(me&&me.id!==item.userId)controls+=`<button class="btn ghost small" data-follow="${escape(item.userId)}">${state.follows.some(f=>f.from===me.id&&f.to===item.userId)?'Following':'＋ Follow'}</button>`;if(me&&(me.id===item.userId||me.developer)&&type==='project')controls+=`<button class="btn danger small" data-delete="${escape(item.id)}" data-type="project">Remove project</button>`;if(me&&me.id===item.userId&&type!=='project')controls+=`<button class="btn danger small" data-delete="${escape(item.id)}" data-type="${type}">Delete</button>`;return controls?`<div class="toolbar" style="margin-top:.8rem">${controls}</div>`:''}
+    function projectCard(p){return `<article class="card"><div class="card-meta"><span class="id">${escape(p.id)}</span><span>${authorLabel(p.userId,p.author)}</span></div><h3>${escape(p.title)}</h3><p>${escape(p.description)}</p>${p.url?`<p><a href="${escape(p.url)}" target="_blank" rel="noopener noreferrer">Open project ↗</a></p>`:''}<div class="card-meta">Shared ${dateText(p.createdAt)}</div>${cardActions(p,'project')}</article>`}
+    function postCard(p,type){const label=type==='news'?'Developer news':'Discussion';return `<article class="card"><div class="card-meta"><span class="id">${escape(p.id)}</span><span>${label}</span></div><h3>${escape(p.title)}</h3><div class="card-meta">By ${authorLabel(p.userId,p.author)} · ${dateText(p.createdAt)}</div><p>${escape(p.body)}</p>${cardActions(p,type)}</article>`}
+    function eventCard(e){return `<article class="card"><div class="card-meta"><span class="id">${escape(e.id)}</span><span>${dateText(e.date)}</span></div><h3>${escape(e.title)}</h3><div class="card-meta">Hosted by ${authorLabel(e.userId,e.author)}${e.location?` · ${escape(e.location)}`:''}</div><p>${escape(e.description)}</p>${e.url?`<p><a href="${escape(e.url)}" target="_blank" rel="noopener noreferrer">Event details ↗</a></p>`:''}${cardActions(e,'event')}</article>`}
+    function renderInbox(){const me=current();if(!me)return `<div class="panel">${empty('Sign in to see messages from people you follow and alerts from the community team.')}<div class="toolbar" style="justify-content:center;margin-top:.8rem"><button class="btn primary" data-action="signin">Sign in</button></div></div>`;const follows=state.follows.filter(f=>f.from===me.id).map(f=>state.users.find(u=>u.id===f.to)).filter(Boolean);let items=[...state.alerts.map(a=>({...a,kind:'Team alert',author:'Community team'})),...state.messages.filter(m=>m.to===me.id).map(m=>({...m,kind:'Following',author:state.users.find(u=>u.id===m.from)?.username||'Community member'}))].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));const list=items.map(x=>`<article class="card" style="margin-bottom:.8rem"><div class="card-meta"><span class="badge">${x.kind==='Team alert'?'Team alert':'Following'}</span><span class="id">${escape(x.id)}</span><span>${dateText(x.createdAt)}</span></div><h3>${escape(x.title)}</h3><p>${escape(x.body)}</p><div class="card-meta">From ${escape(x.author)}</div></article>`).join('');return `<div class="panel"><h3>People you follow</h3>${follows.length?`<div class="toolbar">${follows.map(u=>`<span class="account-chip">${avatar(u,true)}${escape(u.username)}</span>`).join('')}</div>`:'<p class="muted">Follow community members from a project, news post, or discussion to keep track of them.</p>'}</div>${list||empty('No messages or team alerts yet.')}`}
+    function renderProfile(){const me=current();if(!me)return `<div class="panel">${empty('Sign in or create an account to set up your profile.')}<div class="toolbar" style="justify-content:center;margin-top:.8rem"><button class="btn primary" data-action="signup">Create account</button><button class="btn ghost" data-action="signin">Sign in</button></div></div>`;return `<div class="panel"><div class="profile">${avatar(me)}<div><div class="card-meta"><span class="id">${escape(me.id)}</span>${me.developer?'<span class="badge">Developer</span>':''}</div><h2 style="margin:.25rem 0">${escape(me.username)}</h2><div class="muted">${escape(me.bio||'Add a short bio to introduce yourself.')}</div></div></div><div class="toolbar" style="margin-top:1rem"><button class="btn ghost" data-action="edit-profile">Edit profile</button><button class="btn ${me.developer?'danger':'primary'}" data-action="toggle-developer">${me.developer?'Remove developer status':'✨ Make developer'}</button><label class="btn ghost file-label">Change profile picture<input id="avatarUpload" type="file" accept="image/*" hidden></label></div><p class="muted" style="font-size:.85rem;margin-bottom:0">When developer status is enabled, a Developer badge appears next to your username. Developers can publish news and remove community projects.</p></div><div class="panel"><h3>Your activity</h3><div class="card-meta">${state.projects.filter(x=>x.userId===me.id).length} projects · ${state.news.filter(x=>x.userId===me.id).length} news posts · ${state.discussions.filter(x=>x.userId===me.id).length} discussions · ${state.events.filter(x=>x.userId===me.id).length} events</div></div>`}
+    function openAuth(mode){authMode=mode;$('#authTitle').textContent=mode==='signup'?'Join the community':'Welcome back';$('#authDescription').textContent=mode==='signup'?'Create a demo account for this browser.':'Sign in to your account on this browser.';$('#authSubmit').textContent=mode==='signup'?'Create account':'Sign in';$('#authSwitch').textContent=mode==='signup'?'I already have an account':'Create a new account';$('#authForm').reset();$('#authDialog').showModal()}
+    const hash=async(salt,password)=>{const bytes=new TextEncoder().encode(`${salt}:${password}`);const digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+    const fields={project:[['title','Project name','text',true],['description','What does it do?','textarea',true],['url','Project link (optional)','url',false]],news:[['title','News headline','text',true],['body','Your update','textarea',true]],discussion:[['title','Discussion title','text',true],['body','What would you like to discuss?','textarea',true]],event:[['title','Event name','text',true],['date','Date and time','datetime-local',true],['location','Location or meeting platform','text',false],['description','Event details','textarea',true],['url','Event link (optional)','url',false]],profile:[['bio','Short bio','textarea',false]]};
+    function openContent(type){const me=current();if(!me){openAuth('signup');return}if(type==='news'&&!me.developer){toast('Enable developer status on your profile to publish news.');showSection('profile');return}contentType=type;const names={project:'Share a project',news:'Write developer news',discussion:'Start a discussion',event:'Host an event',profile:'Edit your profile'};$('#contentTitle').textContent=names[type];$('#contentDescription').textContent=type==='project'?'Add a project link and tell the community what you made.':type==='news'?'Share an update with the community.':type==='event'?'Invite the community to your event.':'';$('#contentSubmit').textContent=type==='profile'?'Save profile':'Publish';$('#contentFields').innerHTML=fields[type].map(([key,label,kind,required])=>`<div class="field ${kind==='textarea'||key==='url'?'full':''}"><label for="field-${key}">${label}</label>${kind==='textarea'?`<textarea id="field-${key}" name="${key}" ${required?'required':''} maxlength="1500"></textarea>`:`<input id="field-${key}" name="${key}" type="${kind}" ${required?'required':''} ${key==='title'?'maxlength="90"':''} ${key==='url'?'maxlength="500"':''}>`}</div>`).join('');if(type==='profile')$('#field-bio').value=me.bio||'';$('#contentDialog').showModal()}
+    async function submitContent(e){e.preventDefault();const me=current();if(!me)return;const data=Object.fromEntries(new FormData(e.currentTarget).entries());if(contentType==='profile'){me.bio=data.bio.trim();save();$('#contentDialog').close();render();toast('Profile updated.');return}const prefix={project:'PRJ',news:'NWS',discussion:'DSC',event:'EVT'}[contentType];const obj={...data,id:makeId(prefix),userId:me.id,author:me.username,createdAt:new Date().toISOString()};if(contentType==='project')state.projects.push(obj);if(contentType==='news')state.news.push(obj);if(contentType==='discussion')state.discussions.push(obj);if(contentType==='event'){obj.date=new Date(data.date).toISOString();state.events.push(obj)}save();$('#contentDialog').close();render();toast(`${contentType==='event'?'Event':contentType==='discussion'?'Discussion':contentType==='news'?'News':'Project'} published with ID ${obj.id}`)}
+    document.addEventListener('click',async e=>{const nav=e.target.closest('[data-section]');if(nav){showSection(nav.dataset.section);return}const opener=e.target.closest('[data-open]');if(opener){showSection(opener.dataset.open);return}const close=e.target.closest('[data-close]');if(close){$('#'+close.dataset.close).close();return}const action=e.target.closest('[data-action]')?.dataset.action;if(action){if(action==='signup'||action==='signin')openAuth(action);if(action==='signout'){state.current=null;save();render();toast('Signed out.')}if(action==='new-project')openContent('project');if(action==='new-news')openContent('news');if(action==='new-discussion')openContent('discussion');if(action==='new-event')openContent('event');if(action==='edit-profile')openContent('profile');if(action==='toggle-developer'){const u=current();if(u){u.developer=!u.developer;save();render();toast(u.developer?'Developer status enabled. You can now publish news.':'Developer status removed.')}}return}const follow=e.target.closest('[data-follow]');if(follow){const me=current();if(!me){openAuth('signup');return}const target=follow.dataset.follow;if(target===me.id)return;const i=state.follows.findIndex(f=>f.from===me.id&&f.to===target);if(i>=0){state.follows.splice(i,1);toast('Unfollowed member.')}else{state.follows.push({from:me.id,to:target});const from=me;state.messages.push({id:makeId('MSG'),from:from.id,to:target,title:`${from.username} followed you`,body:`${from.username} is now following your community activity.`,createdAt:new Date().toISOString(),read:false});toast('Following member.')}save();render();return}const del=e.target.closest('[data-delete]');if(del){const me=current();const type=del.dataset.type;const list=type==='project'?state.projects:type==='news'?state.news:type==='discussion'?state.discussions:state.events;const item=list.find(x=>x.id===del.dataset.delete);if(item&&me&&(me.id===item.userId||(type==='project'&&me.developer))&&confirm(`Remove ${type} ${item.id}?`)){const index=list.findIndex(x=>x.id===item.id);list.splice(index,1);save();render();toast(`${type} removed.`)}}});
+    $('#authSwitch').addEventListener('click',()=>openAuth(authMode==='signup'?'signin':'signup'));
+    $('#authForm').addEventListener('submit',async e=>{e.preventDefault();const username=$('#authUsername').value.trim();const password=$('#authPassword').value;const existing=state.users.find(u=>u.username.toLowerCase()===username.toLowerCase());if(authMode==='signup'){if(existing){toast('That username is already taken in this browser.');return}const salt=crypto.randomUUID();const user={id:makeId('USR'),username,salt,passwordHash:await hash(salt,password),developer:false,bio:'',avatar:''};state.users.push(user);state.current=user.id;state.alerts.push({id:makeId('ALT'),title:'Welcome to Keye Community',body:`Welcome, ${username}! Visit your profile to add a picture and bio, then follow community members.`,createdAt:new Date().toISOString()});toast(`Account created · ${user.id}`)}else{if(!existing||existing.passwordHash!==await hash(existing.salt,password)){toast('Username or password is incorrect.');return}state.current=existing.id;toast(`Signed in as ${existing.username}.`)}save();$('#authDialog').close();render()});
+    $('#contentForm').addEventListener('submit',submitContent);
+    document.addEventListener('change',e=>{if(e.target.id!=='avatarUpload')return;const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Choose an image file.');return}if(file.size>1024*1024){toast('Please choose an image smaller than 1 MB.');return}const reader=new FileReader();reader.onload=()=>{const me=current();if(me){me.avatar=reader.result;save();render();toast('Profile picture updated.')}};reader.readAsDataURL(file)});
+    render();
+  })();
+  </script>
 </body>
 </html>
